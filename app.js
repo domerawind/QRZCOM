@@ -60,25 +60,31 @@
 
   function bindCopy() {
     $$('[data-copy]').forEach(function (btn) {
-      // 记录一次原始文案：按钮内可能同时含中文 + 英文子元素，
-      // 若每次点击都从 textContent 取标签，还原时会不断叠加。
-      if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+      var origHTML = btn.innerHTML;
+      var bilingual = !!$('.btn__en', btn);
 
       btn.addEventListener('click', function () {
         var src = $(btn.getAttribute('data-copy'));
         if (!src) return;
         var text = (src.textContent || '').trim();
         var status = btn.parentElement ? $('.copied', btn.parentElement) : null;
-        var label = btn.dataset.label;
 
         copyText(text).then(function (ok) {
-          btn.textContent = ok ? '✓ 已复制 Copied' : '× 复制失败 Copy failed';
+          if (btn._timer) clearTimeout(btn._timer);
+          if (bilingual) {
+            btn.innerHTML = ok
+              ? '✓ 已复制<span class="btn__en" lang="en">Copied</span>'
+              : '× 复制失败<span class="btn__en" lang="en">Copy failed</span>';
+          } else {
+            btn.textContent = ok ? '✓ Copied' : '× Copy failed';
+          }
           if (status) {
+            if (status._timer) clearTimeout(status._timer);
             status.textContent = ok ? '已复制到剪贴板 / Copied to clipboard' : '浏览器阻止了剪贴板访问 / Clipboard blocked';
             status.classList.add('on');
-            setTimeout(function () { status.classList.remove('on'); }, 2600);
+            status._timer = setTimeout(function () { status.classList.remove('on'); }, 2600);
           }
-          setTimeout(function () { btn.textContent = label; }, 2200);
+          btn._timer = setTimeout(function () { btn.innerHTML = origHTML; }, 2200);
         });
       });
     });

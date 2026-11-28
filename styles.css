@@ -138,8 +138,8 @@ b,strong{font-weight:700;color:#fff}
 /* ── 4. Hero 呼号区 ──────────────────────────────────────────── */
 .hero{padding-block:2.6rem 0}
 .hero__grid{
-  display:grid;grid-template-columns:minmax(0,1fr) 300px;
-  gap:2.2rem;align-items:start;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,290px);
+  gap:2rem;align-items:start;
 }
 .hero__id{min-width:0}
 
@@ -294,9 +294,10 @@ b,strong{font-weight:700;color:#fff}
 .factbar i{font-style:normal;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .factbar b{font-size:.95rem;font-weight:700;color:#fff}
 .factbar b.mono{font-size:.92rem}
+.factbar .accent{color:var(--gold)}
 
 /* ── 5. 区块通用 ─────────────────────────────────────────────── */
-.sec{padding-block:3.4rem 0}
+.sec{padding-block:3.4rem 0;scroll-margin-top:72px}
 .sec__h{
   display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;
   margin:0 0 .5rem;font:800 clamp(1.36rem,3.4vw,1.9rem)/1.3 var(--sans);
@@ -464,9 +465,8 @@ b,strong{font-weight:700;color:#fff}
 .bands td:last-child{min-width:190px;color:var(--ink-2)}
 
 /* ── 7. 奖状 ─────────────────────────────────────────────────── */
-/* auto-fit：奖状张数变化时自动重排（1 张 1 列 / 2–3 张并排 / 窄屏 1 列），
-   不必每次新增奖状就改栅格定义 */
-.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:1.3rem}
+/* 特色主奖状横跨双栏 + 下方 4 张 ARISS 奖状组成对称 2×2 网格 */
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
 .award{
   position:relative;display:flex;flex-direction:column;
   border-radius:var(--r);overflow:hidden;
@@ -474,6 +474,7 @@ b,strong{font-weight:700;color:#fff}
   backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
   transition:transform .25s,border-color .25s,box-shadow .3s;
 }
+.award--feature{grid-column:1 / -1}
 .award:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 24px 54px -26px var(--gold)}
 .award__ribbon{
   height:34px;display:flex;align-items:center;padding-inline:1rem;
@@ -482,12 +483,14 @@ b,strong{font-weight:700;color:#fff}
 .award__ribbon--blue{background:linear-gradient(100deg,rgba(58,160,238,.9),rgba(58,160,238,.25) 62%,transparent)}
 .award__ribbon--green{background:linear-gradient(100deg,rgba(86,214,150,.9),rgba(86,214,150,.25) 62%,transparent)}
 .award__ribbon--violet{background:linear-gradient(100deg,rgba(168,124,255,.9),rgba(168,124,255,.25) 62%,transparent)}
+.award__ribbon--crimson{background:linear-gradient(100deg,rgba(235,88,108,.92),rgba(255,176,32,.36) 62%,transparent)}
 .award__ribbon span{
   font:800 .7rem/1 var(--mono);letter-spacing:.22em;color:#0a0f18;text-transform:uppercase;
 }
 .award__ribbon--blue span{color:#02121f}
 .award__ribbon--green span{color:#03150d}
 .award__ribbon--violet span{color:#150526}
+.award__ribbon--crimson span{color:#1b0509}
 .award__body{padding:1.25rem 1.4rem 1.4rem;display:flex;flex-direction:column;flex:1}
 .award__body h3{
   margin:0 0 .45rem;font:750 1.1rem/1.35 var(--sans);color:#fff;
@@ -498,10 +501,23 @@ b,strong{font-weight:700;color:#fff}
   padding:.1rem .45rem;border:1px solid rgba(255,176,32,.35);border-radius:5px;
   background:rgba(255,176,32,.09);
 }
+.award__en-title{margin:-.2rem 0 .65rem!important;font-size:.78rem!important;color:var(--ink-3)!important;line-height:1.5!important}
 .award__meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:0 0 .8rem;font-size:.72rem;color:var(--ink-3)}
 .award__body p{margin:0 0 .7rem;font-size:.86rem;color:var(--ink-2);line-height:1.8}
 .award__body p.dim{font-size:.78rem;color:var(--ink-3)}
-.award__body .shot--wide{margin-top:auto;max-width:340px;margin-inline:auto;width:100%}
+.award__body .shot--wide{margin-top:auto;width:100%}
+.award__split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,300px);gap:1.4rem;align-items:center}
+.award__info{display:flex;flex-direction:column;min-width:0}
+.award--feature .shot--wide{margin-top:0;max-width:300px}
+.award__orgs{
+  margin-top:.35rem;padding:.65rem .8rem;border-radius:var(--r-sm);
+  background:rgba(58,160,238,.06);border:1px solid var(--line);
+  font-size:.75rem;line-height:1.65;color:var(--ink-3);
+}
+.award__orgs p{margin:0 0 .35rem;font-size:.75rem;line-height:1.65;color:var(--ink-3)}
+.award__orgs p:last-child{margin-bottom:0}
+.award__orgs b{color:var(--ink-2)}
+.tag--china{color:#ffd9de;background:rgba(235,88,108,.16);border:1px solid rgba(235,88,108,.38)}
 
 .signers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:.55rem 1.6rem}
 .signers li{display:flex;flex-direction:column;gap:.06rem;padding:.5rem 0;border-bottom:1px dashed var(--line)}
@@ -545,12 +561,11 @@ b,strong{font-weight:700;color:#fff}
 .qsl-warn b{color:#ffd88f}
 .qsl-warn__ico{font-size:1.05rem;line-height:1.5;flex:0 0 auto}
 
-/* 列表里被"劝退"的选项（卡片局）：整行降调 + 删除线式弱化 */
+/* 列表里被"劝退"的选项（卡片局）：整行降调 + 标题橙金提示 */
 .ticks li.tick--no{
-  opacity:.82;border-bottom-color:rgba(255,176,32,.28);
+  opacity:.82;border-bottom-color:rgba(255,176,32,.28);color:var(--ink-3);
 }
 .ticks li.tick--no b{color:#ffd88f}
-.ticks li.tick--no > span:first-of-type{color:var(--ink-3)}
 
 .addr__note{
   margin:0 0 .95rem;font-size:.79rem;line-height:1.75;color:var(--ink-3);
@@ -656,17 +671,20 @@ b,strong{font-weight:700;color:#fff}
 .reveal.in{opacity:1;transform:none}
 
 /* ── 13. 响应式 ──────────────────────────────────────────────── */
-@media (max-width:1040px){
-  .hero__grid{grid-template-columns:1fr;gap:1.6rem}
-  .hero__art{max-width:420px}
-  .cols{grid-template-columns:1fr}
-  .cols--st,.cols--3,.cols--log{grid-template-columns:1fr}
-  .awards{grid-template-columns:1fr}
-}
 @media (max-width:860px){
   .nav{order:3;flex-basis:100%;margin-inline:0;justify-content:flex-start}
   .topbar__in{flex-wrap:wrap;gap:.6rem}
   .clocks{margin-left:auto}
+  .cols--3{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .hero__grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero__art{max-width:420px}
+  .cols,.cols--st,.cols--log{grid-template-columns:1fr}
+}
+@media (max-width:780px){
+  .awards,.award__split{grid-template-columns:1fr}
+  .award--feature .shot--wide{margin-top:.8rem;max-width:340px}
 }
 @media (max-width:620px){
   body{font-size:15px}
