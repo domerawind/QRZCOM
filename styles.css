@@ -370,7 +370,7 @@ b,strong{font-weight:700;color:#fff}
 .kv dt{font-size:.8rem;color:var(--ink-3);flex:0 0 auto}
 .kv dd{margin:0;font-size:.86rem;font-weight:650;color:var(--ink);text-align:right}
 .note{
-  display:flex;gap:.45rem;margin:1rem 0 0;padding:.6rem .75rem;border-radius:var(--r-sm);
+  display:block;margin:1rem 0 0;padding:.6rem .75rem;border-radius:var(--r-sm);
   font-size:.76rem;line-height:1.65;color:var(--ink-3);
   background:rgba(58,160,238,.07);border:1px solid rgba(58,160,238,.18);
 }
